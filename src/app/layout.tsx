@@ -30,6 +30,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`}>
       <body className="min-h-screen bg-[#F4F2EC] text-[#141413] antialiased selection:bg-[#141413] selection:text-[#F4F2EC]">
+        <div
+          role="status"
+          className="w-full bg-[#141413] px-4 py-2 text-center font-mono text-xs tracking-wide text-[#F4F2EC]"
+        >
+          🚧 Work in progress — this portfolio is still being built.
+        </div>
         {children}
       </body>
     </html>
