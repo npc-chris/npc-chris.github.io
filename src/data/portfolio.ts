@@ -248,6 +248,14 @@ export const PLATES: Record<string, PlateSpec> = {
     caption: "FIG. 05 · 0.01mm precision micrometer",
     mobileCaption: "FIG. 05 · Micrometer",
   },
+  cadenceLogo: {
+    id: "cadence-logo",
+    fig: "FIG. 10",
+    src: "/plates/cadence-logo.png",
+    alt: "Cadence app icon — dark charcoal dial emblem with teal and amber cadence bars",
+    caption: "FIG. 10 · Cadence identity mark & voice-first mobile/web OS",
+    mobileCaption: "FIG. 10 · Cadence identity mark",
+  },
 };
 
 export const SHOP_PLATES: PlateSpec[] = [
@@ -462,6 +470,80 @@ export const PROJECTS: ProjectRecord[] = [
       {
         heading: "Validation",
         body: "Iteratively calibrated first-layer leveling, extrusion multiplier, and dimensional accuracy using standard test cubes and overhang benchmark prints; documented issues, fixes, and final results.",
+      },
+    ],
+  },
+  {
+    slug: "cadence",
+    code: "01.D",
+    dates: "Dec 2026 · Shipped",
+    metaLine: "01.D · Dec 2026 · Expo / React Native · FastAPI · Gemma 4",
+    mobileMetaLine: "01.D · Dec 2026 · Expo · FastAPI · Gemma 4",
+    title: "Cadence",
+    summary:
+      "Voice-first personal timetable, deep-work focus tracker, and schedule-aware AI productivity OS powered on-demand by Gemma 4 (Google AI Studio & Ollama) with deterministic offline fallbacks. Features a Reanimated voice orb, neural speech replies, scheduled local notifications, and document-to-timetable ingestion from PDF, Word, Excel, and CSV.",
+    mobileSummary:
+      "Voice-first timetable & deep-work OS powered on-demand by Gemma 4. Expo / React Native, FastAPI, SQLite, Gemini TTS.",
+    stack:
+      "Expo / React Native · Reanimated 4 · FastAPI · SQLite · Gemma 4 (Google AI Studio / Ollama) · Gemini 3.8 Flash TTS",
+    externalLinks: [
+      {
+        label: "Live Web App",
+        href: "https://cadence-app-liart.vercel.app",
+      },
+      { label: "GitHub", href: "https://github.com/npc-chris/cadence" },
+    ],
+    homeVisual: {
+      kind: "plates",
+      plates: [PLATES.cadenceLogo, PLATES.micrometer],
+    },
+    fullPageVisual: {
+      kind: "model",
+      modelId: "chronograph-watch",
+      caption: "ChronographWatch.glb · 100k tris · time-keeping & cadence reference alongside Cadence brand plate.",
+    },
+    specBlocks: [
+      {
+        heading: "Voice-first interaction & neural speech",
+        body: "Built around a UI-thread Reanimated 4 Voice Orb with live audio metering (expo-audio), two-stage speech-to-text (gemini-3.8-flash) into Gemma 4 structured action cards, and neural speech confirmations via Gemini 3.8 Flash TTS.",
+      },
+      {
+        heading: "Document-to-timetable ingestion",
+        body: "Parses uploaded PDF, Word (.docx), Excel (.xlsx/.xls), and CSV schedules into editable weekly blocks with before/after diff previews and 1-click Undo.",
+      },
+      {
+        heading: "Zero idle LLM footprint",
+        body: "Stores all timetable blocks, tasks, focus sessions, and check-ins locally in AsyncStorage / SQLite. Gemma is invoked strictly on demand (or with Ollama keep_alive=0) and degrades cleanly to a deterministic offline command router.",
+      },
+      {
+        heading: "Notifications & deep-work tracking",
+        body: "Includes recurring block alerts, Focus/Pomodoro completion notifications (expo-notifications), planned-vs-actual category analytics, and .ics calendar export.",
+      },
+    ],
+    documentaryPlates: [
+      {
+        ...PLATES.cadenceLogo,
+        caption: "FIG. 10 · Cadence geometric mark — voice cadence bars & focus dial",
+      },
+      {
+        ...PLATES.micrometer,
+        caption: "FIG. 05 · Precision timing & adherence telemetry reference",
+      },
+    ],
+    drawerSummary:
+      "Voice-first timetable, deep-work focus tracker, and Gemma 4 productivity OS built for mobile (Expo / React Native) and local-first web (FastAPI + SQLite).",
+    drawerSections: [
+      {
+        heading: "On-demand Gemma 4 engine",
+        body: "Supports Google AI Studio (gemma-4-26b-a4b-it / gemma-4-31b-it) and local Ollama with zero background polling and deterministic offline fallbacks.",
+      },
+      {
+        heading: "Multi-format timetable import",
+        body: "Extracts weekly schedules from PDF, DOCX, XLSX, and CSV uploads into structured diff previews with undoable bulk apply.",
+      },
+      {
+        heading: "Mobile-native polish",
+        body: "UI-thread Reanimated Voice Orb, expo-haptics feedback, Gemini 3.8 Flash neural TTS, and local scheduled reminders via expo-notifications.",
       },
     ],
   },
